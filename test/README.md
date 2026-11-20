@@ -60,13 +60,19 @@ Two archlinux-specific notes: edk2-ovmf ships only the 4M flash variants
 (`/usr/share/edk2-ovmf/x64/OVMF_{CODE,VARS}.4m.fd`), and qemu runs with
 `-accel tcg,thread=multi` since hosted runners expose no KVM.
 
+The guest carries sshd (per-build ed25519 keypair — the private key rides
+the auth-gated desktop-image artifact; the nightly upload skips empty
+files, which make `gh release upload` fail with HTTP 400, plus the key
+files and OVMF VARS). Boot evidence (26 settle + 8 post-login frames,
+serial.log transcript, ssh diagnosis) ships with the nightly release.
+Luminance comes from png_lum.py, a stdlib PNG decoder — the container's
+ImageMagick mis-measures (0.2 vs a true 59.9 on the same frame).
 
-### Serial transcript (boot-verify)
-
-The image's kernel cmdline carries `console=ttyS0,115200 console=tty0
-systemd.show_status=1 loglevel=7` via `10-archmage-root.conf` — the
-alphabetically-first limine-entry-tool drop-in, which loads LAST (drop-ins
-are read in reverse alphabetical order after /etc/default/limine) and wins
-the last-instance-wins contest against omarchy-defaults' console
-silencing. serial.log in the boot evidence therefore carries the full
-systemd transcript.
+The serial line is a socket chardev: the harness logs in as root
+(password 1234 — the getty prompts even for a "locked" account) and runs
+the guest diagnosis battery (sshd state, IPs, ufw, port-22 listeners,
+loginctl sessions, failed units, sddm/NM/sshd journals). Kernel cmdline
+params ride `10-archmage-root.conf` — limine drop-ins load in REVERSE
+alphabetical order after /etc/default/limine and the LAST instance of a
+param wins, so the alphabetically-first name beats omarchy-defaults'
+console silencing (quiet/splash/show_status=false).
