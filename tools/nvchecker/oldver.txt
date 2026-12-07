@@ -14,16 +14,16 @@
       "revision_creation_time": "2025-07-22T01:35:46.000+02:00"
     },
     "libgbinder": {
-      "version": "1.1.54-1"
+      "version": "1.1.56-1"
     },
     "libgbinder-alarm": {
-      "version": "1.1.54-1"
+      "version": "1.1.56-1"
     },
     "libgbinder-upstream": {
-      "version": "1.1.54",
-      "gitref": "refs/tags/1.1.54",
-      "revision": "36e136a2105dc5ac9541e9d7aad89cfde88d2747",
-      "url": "https://github.com/mer-hybris/libgbinder/releases/tag/1.1.54"
+      "version": "1.1.56",
+      "gitref": "refs/tags/1.1.56",
+      "revision": "de59405000ef8feda3ce0abcd0e50baab08dead2",
+      "url": "https://github.com/mer-hybris/libgbinder/releases/tag/1.1.56"
     },
     "libglibutil": {
       "version": "1.0.83-1"
@@ -38,7 +38,7 @@
       "url": "https://github.com/sailfishos/libglibutil/releases/tag/1.0.83"
     },
     "phosh-danctnix": {
-      "version": "0.58.0"
+      "version": "0.59.0"
     },
     "python-gbinder": {
       "version": "1.3.1-1"
