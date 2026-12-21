@@ -20,10 +20,10 @@
       "version": "1.1.56-1"
     },
     "libgbinder-upstream": {
-      "version": "1.1.56",
-      "gitref": "refs/tags/1.1.56",
-      "revision": "de59405000ef8feda3ce0abcd0e50baab08dead2",
-      "url": "https://github.com/mer-hybris/libgbinder/releases/tag/1.1.56"
+      "version": "1.1.57",
+      "gitref": "refs/tags/1.1.57",
+      "revision": "672d412532461320b4657674b4bfc5d9ad5d920b",
+      "url": "https://github.com/mer-hybris/libgbinder/releases/tag/1.1.57"
     },
     "libglibutil": {
       "version": "1.0.83-1"
